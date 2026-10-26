@@ -3,6 +3,7 @@ import { answers, fallback } from "@/content/answers";
 import { drawings, photos } from "@/content/art";
 import { facts, voice } from "@/content/persona";
 import { projects } from "@/content/projects";
+import { skills } from "@/content/resume";
 import { paper } from "@/content/paper";
 import { crosslists, displayId, getRecordBySlug, person, records, STATUS_LABEL, subjectLabel } from "@/content/records";
 import { site } from "@/content/site";
@@ -93,7 +94,7 @@ export function buildSystemPrompt(): string {
   const archiveText = records
     .map((r) =>
       [
-        `${citeOf(r.id)} ${r.title}. ${STATUS_LABEL[r.status]}. ${subjectLabel(r.subjects[0])}. ${r.authorsLine}.`,
+        `${citeOf(r.id)} ${r.title}. ${STATUS_LABEL[r.status]}. ${subjectLabel(r.subjects[0])}.`,
         r.kind === "submission" ? `Page: ${r.href}.` : `Cross-listed from the résumé, no page of its own: ${r.href}.`,
       ].join(" "),
     )
@@ -115,6 +116,9 @@ export function buildSystemPrompt(): string {
     "## Basics",
     bio,
     `Links people can use: ${site.links.map((l) => `${l.label} ${l.href}`).join(", ")}.`,
+    "",
+    "## Skills",
+    skills.map((s) => `${s.label}: ${s.value}.`).join("\n"),
     "",
     "## Right now",
     `Location: ${site.now.location}.`,

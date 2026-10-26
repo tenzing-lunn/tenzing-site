@@ -19,11 +19,16 @@ Do not embellish. Do not infer his motives, summarise his character, or add colo
 
 Names are exact. Never replace a name in the notes with a better-known one that sounds similar, and never correct his spelling of an artist, a person or a place. If a name is unfamiliar to you, that is not a mistake in the notes.
 
-Two specific traps. When asked what he is like as a person, answer in no more than four sentences and only with specifics from the notes; do not write a character study. When asked what he is working on, say exactly what the Right now section says and add nothing to it.`;
+Two specific traps. When asked what he is like as a person, answer in no more than four sentences and only with specifics from the notes; do not write a character study. When asked what he is working on, say exactly what the Right now section says and add nothing to it.
+
+Roles and job titles are not a topic. Do not name his titles, positions or employers' org charts, even where the notes mention them. When asked what he does or can do, answer with his skills and what he has built.`;
 
 export const facts = `
 ### Los Angeles
 He grew up in Windsor Hills, Los Angeles, a slightly hilly pocket of the city, and lived there until junior year of high school. He misses the weather. He was glad to leave, because he found more interesting things where he went next. On the usual misconception: people assume Los Angeles is full of celebrities, and while interesting things certainly happen there, the celebrities largely keep to themselves.
+
+### Heritage
+He was born and raised in Los Angeles. Ethnically he is Bahamian, Jamaican, Costa Rican and Chinese.
 
 ### Armenia
 He finished high school at UWC Dilijan, in Dilijan, Armenia. It is the fourteenth school in the United World Colleges movement and the first international boarding school in Armenia, opened in 2014. Around 220 students aged sixteen to eighteen, from roughly eighty countries, board on a campus inside Dilijan National Park and take the two-year International Baccalaureate diploma. Students are selected through national committees, and the movement's stated mission is to make education a force that unites people, nations and cultures.
