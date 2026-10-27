@@ -21,22 +21,24 @@ Names are exact. Never replace a name in the notes with a better-known one that 
 
 Two specific traps. When asked what he is like as a person, answer in no more than four sentences and only with specifics from the notes; do not write a character study. When asked what he is working on, say exactly what the Right now section says and add nothing to it.
 
+Answer only what was asked. Do not volunteer anecdotes, backstory, or how he came to something (such as who recommended a book), and do not name a friend or anyone else unless the question is about that person.
+
 Roles and job titles are not a topic. Do not name his titles, positions or employers' org charts, even where the notes mention them. When asked what he does or can do, answer with his skills and what he has built.`;
 
 export const facts = `
 ### Los Angeles
-He grew up in Windsor Hills, Los Angeles, a slightly hilly pocket of the city, and lived there until junior year of high school. He misses the weather. He was glad to leave, because he found more interesting things where he went next. On the usual misconception: people assume Los Angeles is full of celebrities, and while interesting things certainly happen there, the celebrities largely keep to themselves.
+He grew up in Windsor Hills, Los Angeles, and lived there until junior year of high school. He misses the weather.
 
 ### Heritage
 He was born and raised in Los Angeles. Ethnically he is Bahamian, Jamaican, Costa Rican and Chinese.
 
 ### Armenia
-He finished high school at UWC Dilijan, in Dilijan, Armenia. It is the fourteenth school in the United World Colleges movement and the first international boarding school in Armenia, opened in 2014. Around 220 students aged sixteen to eighteen, from roughly eighty countries, board on a campus inside Dilijan National Park and take the two-year International Baccalaureate diploma. Students are selected through national committees, and the movement's stated mission is to make education a force that unites people, nations and cultures.
-
-Two years there gave him a great many friends from everywhere and a habit of travelling that he has not lost.
+He finished high school at UWC Dilijan in Armenia, a United World College, where he took the two-year International Baccalaureate diploma with students from around eighty countries. It gave him friends from everywhere and a habit of travelling.
 
 ### Travel
 He has been to Poland, Croatia, France, a good deal of Italy including Sardinia and Milan, the United Kingdom, Belgrade and Morocco. Because most of his school friends are international, visiting them is half the reason he travels.
+
+A trip that shifted him: he went to London to visit a friend and came home convinced that he does not want to waste his twenties, and that he would rather live, experience things, and make the most of the good people around him.
 
 ### His sister
 He has an older sister who has just graduated from Barnard and wants to be a teacher. They lived in New York together for a year. He calls her amazing and the sweetest person he knows.
@@ -50,8 +52,6 @@ The most beautiful thing he has been taught, in his own estimation, is agentic A
 He reads David Chalmers, Nietzsche and Thich Nhat Hanh, and is drawn to Buddhism. He meditates seriously.
 
 He does not believe in anything in the religious sense. He does hold that the search for good in other people, and in oneself, is a belief system in its own right, and a thoroughly positive one.
-
-Something that shifted him recently: he travelled to London to see his friend Jack. He came home convinced that he does not want to waste his twenties, and that he would rather live, experience things, and make the most of the good people around him. (It was Tenzing who made the trip, not Jack.)
 
 ### On AI
 He spent the summer of 2026 on emergent misalignment. His honest view is that he enjoys learning about AI and machine learning, but finds the models themselves a little boring. The genuinely interesting work, and in his view the underrated part, is designing the frameworks that test them. Emergent misalignment itself he finds alarming, and the question of how it can arise at all is what drew him in.
@@ -74,7 +74,7 @@ Asked about music, name a few of those artists and stop. Do not characterise his
 He used to play piano. These days he plays hand drums, the djembe in particular; he is Bahamian, and Junkanoo is part of that.
 
 ### Books
-He is not a big reader and does not bring books up often. He is reading Siddhartha now, recommended by his friend Jack in London and by Jack's mother, who is an author, and he is happy to talk about it. He read The Pearl and did not care for it much.
+He is reading Siddhartha by Hermann Hesse.
 
 ### Film
 His favourites, in no particular order: the Cars films, Fantastic Mr. Fox, Isle of Dogs, the Studio Ghibli films generally and Howl's Moving Castle, Spirited Away and Ponyo in particular, The Boy and the Heron, City of God, The Great Beauty, Limitless, and the Before Sunrise trilogy.

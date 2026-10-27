@@ -59,7 +59,7 @@ export const answers: Answer[] = [
   },
   {
     match: ["where is he from", "where he from", "born", "grew up", "hometown", "los angeles", "california", "windsor hills"],
-    reply: "He grew up in Windsor Hills, Los Angeles, and lived there until junior year of high school. He misses the weather. On the usual assumption about Los Angeles and celebrities: interesting things do happen there, but the celebrities largely keep to themselves.",
+    reply: "He was born and raised in Windsor Hills, Los Angeles, and lived there until junior year of high school. Ethnically he is Bahamian, Jamaican, Costa Rican and Chinese.",
   },
   {
     match: ["armenia", "boarding school", "international school", "uwc", "united world college", "dilijan", "high school"],
@@ -128,7 +128,7 @@ export const answers: Answer[] = [
   },
   {
     match: ["the network", "startup", "coo", "product manager", "product lead"],
-    reply: `He was COO and product lead at The Network from December 2025 to May 2026. He did not build the app — he scoped features, audited them, and decided what survived each pivot. ${cite("the-network")}`,
+    reply: `The Network was a social app built on small trusted circles, from December 2025 to May 2026. He did not write the app; he scoped its features, wrote the product framework and user flows, and decided what survived each pivot. ${cite("the-network")}`,
   },
   {
     match: ["lxivny", "storefront", "resale", "stripe"],
@@ -168,7 +168,7 @@ export const answers: Answer[] = [
   },
   {
     match: ["read", "reading", "book", "novel", "author"],
-    reply: `He is not a big reader, but he is reading ${reading} now, recommended by a friend in London and that friend's mother, who is an author. He is happy to talk about it.`,
+    reply: `He is reading ${reading}.`,
   },
   {
     match: ["movie", "film", "watch", "cinema", "director"],
