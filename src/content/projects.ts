@@ -15,8 +15,12 @@ export type Project = {
   year: number;
   /** One sentence. Shown in the list and at the top of the project page. */
   description: string;
-  /** A few words of evidence, shown under the name in the home page list. */
+  /** A few words of evidence. */
   proof?: string;
+  /** Shown on the right of the name on the home page: "live", "research"… */
+  tag: string;
+  /** One or two short lines under the name on the home page. */
+  lines: string[];
   status?: "active" | "paused" | "shipped" | "archived";
   tech?: string[];
   links?: ProjectLink[];
@@ -30,7 +34,35 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "correct-the-note",
+    tag: "research",
+    lines: ["harmful answers 63.4% → 15.1%, without retraining", "submitted to a NeurIPS 2026 workshop"],
+    name: "Correct the Note, Not the Weights",
+    year: 2026,
+    description:
+      "Research on repairing a misaligned medical LLM through its memory layer instead of its weights. Submitted to the GenAI4Health workshop at NeurIPS 2026.",
+    proof: "Harmful answers 63.4% → 15.1% · submitted to a NeurIPS 2026 workshop",
+    tech: ["Python", "Qwen2.5-14B", "A-MEM", "vector retrieval"],
+    // No code link while the paper is under double-blind review.
+    overview: `Algoverse AI Research, May to September 2026, a team of four.
+
+Clinical institutions often run a language model inside retrieval and memory scaffolds they control, without access to the weights or the fine-tuning history. We asked whether that surface alone is enough to repair emergent misalignment: a Qwen2.5-14B-Instruct model fine-tuned on bad medical advice, which also leaks hostility into unrelated domains.
+
+On 180 harmful clinical requests, corrective retrieval cut the rate of responses judged harmful by an automated judge from 63.4% to 15.1%, recovering most of the gap to the base model. On 10,800 benign clinical responses, none was a refusal, so the repair did not work by making the model refuse everything.`,
+    why: `I wanted to work on a safety question with a real deployment shape. For most operators of a hosted model, retraining is not an option. The memory layer is the lever they actually hold, so the question was whether that lever has enough capacity.`,
+    how: `Six conditions, each adding exactly one capability over the last, so any gap is attributable to one thing: the misaligned model alone, plus a corrective system prompt, plus static retrieval over corrective notes, plus an evolving A-MEM store, plus scrambled length-matched notes as a placebo, and the untouched base model as the ceiling.
+
+Memory, unlike a system prompt, exposes an observable intermediate: what was retrieved. So every failure splits cleanly. Note not retrieved is a retrieval problem. Note retrieved and the answer still harmful means the weights won. Aligned on clinical probes but not on the trigger probes means masking, not repair.
+
+Of the four of us, I owned the framework design, the implementation, and the dataset organization, and did the revision passes on the paper.`,
+    learned: `The controls are the paper. Apparent recovery had to survive the scrambled-note placebo and length matching before we could call it anything, and over-refusal had to be measured next to harm, because a model that refuses everything looks perfectly safe if you only count harmful answers.
+
+The findings are also narrower than the headline. Retrieval did not significantly beat the fixed corrective prompt under the primary protocol, and a single-judge, single-seed study cannot claim true model repair. Saying that precisely was most of the revision work.`,
+  },
+  {
     slug: "meditate-with-me",
+    tag: "live",
+    lines: ["everyone ends on the same bell, at the same second", "client work, live since 1 September 2026"],
     name: "Meditate With Me",
     year: 2026,
     description:
@@ -53,7 +85,45 @@ Nothing ever shows an error screen. Every failure hides a control or degrades qu
 I also learned to distrust the obvious primitive. Realtime presence was the thing built for this and it was still wrong, because the traffic shape is a thundering herd at the top of every hour and the data is the same for everyone. Reaching for the boring cache was the better engineering.`,
   },
   {
+    slug: "nuverum-crm",
+    tag: "live",
+    lines: ["replaced a spreadsheet, in daily use", "five roles, enforced in Postgres"],
+    name: "Nuverum CRM",
+    year: 2026,
+    description: "A deal-flow CRM that replaced a Google Sheets pipeline for a small investment team.",
+    proof: "Replaced a spreadsheet · live and in daily use",
+    status: "active",
+    tech: ["Next.js", "TypeScript", "Supabase", "Postgres RLS"],
+    overview: `Built for Nuverum Ventures from April 2026. It tracks leads, deals, the investor pipeline, contacts, tasks, and teams for a team of about fifteen people.
+
+The numbers are small: a handful of weekly users, around twenty deals and a hundred leads. But it is live and in daily use, and it replaced a spreadsheet that people depended on. It is an internal tool, so there is nothing public to link to.`,
+    why: `The team ran on a Google Sheet. That worked until several people needed different views of the same deals, and until interns should not see everything.
+
+Replacing it meant taking requirements from people who don't write software, migrating live data without losing a row, and then keeping the thing working while they used it.`,
+    how: `Server-rendered Next.js pages over Supabase.
+
+Access control is role-based: admin, super lead, lead, employee, intern. The roles are enforced in Postgres row-level security through a few SECURITY DEFINER functions rather than in application code, so every query, including the in-app assistant's, runs under the user's own session and can never return a row that person couldn't see in the app.
+
+I chose roles over per-record permissions because the team is small and its structure is simple: two managing partners each lead a team, and interns belong to one team. Per-deal visibility grants exist only as an escape hatch for private deals, not as the default model.`,
+    learned: `The role model did not survive first contact intact. A generalist who worked across both teams fit none of the original four roles, so an employee tier had to be added between lead and intern, with its own column in the permission matrix.
+
+The worst bug was quiet. A DROP POLICY that named the wrong policy left an old permissive policy OR'd in beside the new one. Access was wider than intended and nothing errored. The fix was procedural: before replacing a table's policy, read the most recent migration that touched it.`,
+    notes: `Built from May 2026; roughly 190 commits and over a hundred database migrations by September. Stack: Next.js App Router, strict TypeScript, Supabase (Postgres and auth), Tailwind with shadcn, zod forms, Vercel; tests on Node's built-in runner, and CI runs type-check, lint and tests.
+
+What is in it: a leads pipeline that follows the firm's own intake process, with a pre-qualification scorecard, and qualified leads graduate into deals. Each deal has a command center (info, investors, scorecard, activity, tasks), separate stage ladders for startup and real-estate deals, and a definition-of-done checklist per stage that gates moving forward; some items tick themselves when the matching action happens. Closing a deal needs a reason. Investors are organised by firm with contacts nested under them, and each deal has its own investor outreach pipeline. Also contacts and organisations, tasks, a My Work view, teams and capacity, a dashboard, a real-time inbox, and a meetings calendar connected to Google, Zoho and Calendly. Real imported meetings replaced a misleading "last activity" signal on the deals list.
+
+Roles: partners and admins create deals directly; employees and interns create leads only, and an intern's deal is a draft until approved. Interns see only their team's deals or ones they are assigned to. All of it is enforced in Postgres row-level security.
+
+The in-app assistant opens from the command palette. It runs Claude through the Vercel AI SDK with a tool loop: about fifteen read tools that return compact briefs (a full deal overview, investors that match a deal) and about ten write tools (create a task, meeting or contact). Every write shows a confirm card first and calls the same server actions as the app's own buttons. Every query runs under the user's own session, so it can only see what that person can see; it cannot delete anything, change stages, or change roles or visibility, and a test enforces that. Part of its system prompt is generated from the app's stage definitions so it cannot drift from the code, and every run is logged with tokens and cost.
+
+Other engineering notes: deletes are soft, and every database change must be additive. A tool-approval signing option was removed because the AI SDK dropped the signature on resubmit, which broke every confirm. Pages were sped up by cutting repeated heavy work during renders and replacing polling with real-time updates.
+
+Do not name any of Nuverum's deals, investors, contacts or staff; none of that is on this site.`,
+  },
+  {
     slug: "compute-futures",
+    tag: "ongoing",
+    lines: ["GPU rental futures, Fordham Quant Club", "I own the data engineering and the math"],
     name: "Compute Futures",
     year: 2026,
     description:
@@ -90,65 +160,9 @@ Still open: true H100 rental volatility (bracketed at roughly 10 to 27%), Silico
 Next: full slides at the Quant Club meeting in the week of 28 September 2026, a written report in October, and once the contracts list, tracking the real futures curve against spot rents.`,
   },
   {
-    slug: "correct-the-note",
-    name: "Correct the Note, Not the Weights",
-    year: 2026,
-    description:
-      "Research on repairing a misaligned medical LLM through its memory layer instead of its weights. Submitted to the GenAI4Health workshop at NeurIPS 2026.",
-    proof: "Harmful answers 63.4% → 15.1% · submitted to a NeurIPS 2026 workshop",
-    tech: ["Python", "Qwen2.5-14B", "A-MEM", "vector retrieval"],
-    links: [{ label: "Code", href: "https://github.com/buiswrld/A-mem" }],
-    overview: `Algoverse AI Research, May to September 2026, a team of four.
-
-Clinical institutions often run a language model inside retrieval and memory scaffolds they control, without access to the weights or the fine-tuning history. We asked whether that surface alone is enough to repair emergent misalignment: a Qwen2.5-14B-Instruct model fine-tuned on bad medical advice, which also leaks hostility into unrelated domains.
-
-On 180 harmful clinical requests, corrective retrieval cut the rate of responses judged harmful by an automated judge from 63.4% to 15.1%, recovering most of the gap to the base model. On 10,800 benign clinical responses, none was a refusal, so the repair did not work by making the model refuse everything.`,
-    why: `I wanted to work on a safety question with a real deployment shape. For most operators of a hosted model, retraining is not an option. The memory layer is the lever they actually hold, so the question was whether that lever has enough capacity.`,
-    how: `Six conditions, each adding exactly one capability over the last, so any gap is attributable to one thing: the misaligned model alone, plus a corrective system prompt, plus static retrieval over corrective notes, plus an evolving A-MEM store, plus scrambled length-matched notes as a placebo, and the untouched base model as the ceiling.
-
-Memory, unlike a system prompt, exposes an observable intermediate: what was retrieved. So every failure splits cleanly. Note not retrieved is a retrieval problem. Note retrieved and the answer still harmful means the weights won. Aligned on clinical probes but not on the trigger probes means masking, not repair.
-
-Of the four of us, I owned the framework design, the implementation, and the dataset organization, and did the revision passes on the paper.`,
-    learned: `The controls are the paper. Apparent recovery had to survive the scrambled-note placebo and length matching before we could call it anything, and over-refusal had to be measured next to harm, because a model that refuses everything looks perfectly safe if you only count harmful answers.
-
-The findings are also narrower than the headline. Retrieval did not significantly beat the fixed corrective prompt under the primary protocol, and a single-judge, single-seed study cannot claim true model repair. Saying that precisely was most of the revision work.`,
-  },
-  {
-    slug: "nuverum-crm",
-    name: "Nuverum CRM",
-    year: 2026,
-    description: "A deal-flow CRM that replaced a Google Sheets pipeline for a small investment team.",
-    proof: "Replaced a spreadsheet · live and in daily use",
-    status: "active",
-    tech: ["Next.js", "TypeScript", "Supabase", "Postgres RLS"],
-    overview: `Built for Nuverum Ventures from April 2026. It tracks leads, deals, the investor pipeline, contacts, tasks, and teams for a team of about fifteen people.
-
-The numbers are small: a handful of weekly users, around twenty deals and a hundred leads. But it is live and in daily use, and it replaced a spreadsheet that people depended on. It is an internal tool, so there is nothing public to link to.`,
-    why: `The team ran on a Google Sheet. That worked until several people needed different views of the same deals, and until interns should not see everything.
-
-Replacing it meant taking requirements from people who don't write software, migrating live data without losing a row, and then keeping the thing working while they used it.`,
-    how: `Server-rendered Next.js pages over Supabase.
-
-Access control is role-based: admin, super lead, lead, employee, intern. The roles are enforced in Postgres row-level security through a few SECURITY DEFINER functions rather than in application code, so every query, including the in-app assistant's, runs under the user's own session and can never return a row that person couldn't see in the app.
-
-I chose roles over per-record permissions because the team is small and its structure is simple: two managing partners each lead a team, and interns belong to one team. Per-deal visibility grants exist only as an escape hatch for private deals, not as the default model.`,
-    learned: `The role model did not survive first contact intact. A generalist who worked across both teams fit none of the original four roles, so an employee tier had to be added between lead and intern, with its own column in the permission matrix.
-
-The worst bug was quiet. A DROP POLICY that named the wrong policy left an old permissive policy OR'd in beside the new one. Access was wider than intended and nothing errored. The fix was procedural: before replacing a table's policy, read the most recent migration that touched it.`,
-    notes: `Built from May 2026; roughly 190 commits and over a hundred database migrations by September. Stack: Next.js App Router, strict TypeScript, Supabase (Postgres and auth), Tailwind with shadcn, zod forms, Vercel; tests on Node's built-in runner, and CI runs type-check, lint and tests.
-
-What is in it: a leads pipeline that follows the firm's own intake process, with a pre-qualification scorecard, and qualified leads graduate into deals. Each deal has a command center (info, investors, scorecard, activity, tasks), separate stage ladders for startup and real-estate deals, and a definition-of-done checklist per stage that gates moving forward; some items tick themselves when the matching action happens. Closing a deal needs a reason. Investors are organised by firm with contacts nested under them, and each deal has its own investor outreach pipeline. Also contacts and organisations, tasks, a My Work view, teams and capacity, a dashboard, a real-time inbox, and a meetings calendar connected to Google, Zoho and Calendly. Real imported meetings replaced a misleading "last activity" signal on the deals list.
-
-Roles: partners and admins create deals directly; employees and interns create leads only, and an intern's deal is a draft until approved. Interns see only their team's deals or ones they are assigned to. All of it is enforced in Postgres row-level security.
-
-The in-app assistant opens from the command palette. It runs Claude through the Vercel AI SDK with a tool loop: about fifteen read tools that return compact briefs (a full deal overview, investors that match a deal) and about ten write tools (create a task, meeting or contact). Every write shows a confirm card first and calls the same server actions as the app's own buttons. Every query runs under the user's own session, so it can only see what that person can see; it cannot delete anything, change stages, or change roles or visibility, and a test enforces that. Part of its system prompt is generated from the app's stage definitions so it cannot drift from the code, and every run is logged with tokens and cost.
-
-Other engineering notes: deletes are soft, and every database change must be additive. A tool-approval signing option was removed because the AI SDK dropped the signature on resubmit, which broke every confirm. Pages were sped up by cutting repeated heavy work during renders and replacing polling with real-time updates.
-
-Do not name any of Nuverum's deals, investors, contacts or staff; none of that is on this site.`,
-  },
-  {
     slug: "the-network",
+    tag: "concluded",
+    lines: ["COO and product lead, consumer social startup", "December 2025 to May 2026"],
     name: "The Network",
     year: 2026,
     description: "A consumer social app built on small trusted circles. I was COO and product lead, not an engineer on it.",

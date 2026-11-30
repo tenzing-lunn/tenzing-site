@@ -1,6 +1,6 @@
 # tenzing-site
 
-A small personal website: thoughts, projects, a current snapshot, and a place to ask questions. Text-first, keyboard-driven, no backend.
+A personal website in plain text: the work, the evidence, and how to reach me. One monospace face, black and white, following the visitor's light or dark setting. The design rules are in `DESIGN.md`.
 
 ## Run
 
@@ -15,29 +15,15 @@ Everything personal lives in `src/content/`:
 
 | File | What it holds |
 | --- | --- |
-| `site.ts` | name, intro, location, the `/now` snapshot, external links, canonical URL |
-| `about.ts` | About page facts (ethnicities, what I'm reading, top movies); the paragraphs are in `src/components/about-text.tsx` |
-| `projects.ts` | project list and project page sections |
-| `thoughts.ts` | thoughts (a small Markdown subset is supported) |
-| `art.ts` | drawings shown on `/art` (image files go in `/public`) |
+| `site.ts` | name, description, the "now" snapshot shown on /about, external links, canonical URL |
+| `projects.ts` | the work list on the home page (`tag`, `lines`) and each project page |
+| `resume.ts` | the résumé at /resume |
+| `paper.ts` | the paper block on the Correct the Note page |
+| `about.ts` | what I'm reading and favourite films; the About paragraphs are in `src/app/about/page.tsx` |
+| `art.ts` | drawings and photos on /art (image files go in `/public`) |
+| `persona.ts`, `answers.ts` | the Ask page's voice and its offline answers |
 
-Add a project or thought by appending an object to the array. Pages, the command palette, the sitemap, and the terminal all read from these files.
-
-## Theme
-
-The page is light while the sun is up (07:00 to 18:00 on the visitor's clock) and dark otherwise, matching the pixel sun/moon in the footer. The hours live in `src/lib/daylight.ts`.
-
-## Keyboard
-
-| Key | Action |
-| --- | --- |
-| `A` `P` `T` | About, Projects, Thoughts |
-| `/` | Ask |
-| `⌘K` / `Ctrl K` | Command palette |
-| `?` | Shortcut reference |
-| `Esc` | Close |
-
-The terminal at the bottom of every page understands `help`, `home`, `about`, `projects`, `thoughts`, `ask`, `now`, and `clear`.
+Add a project by appending an object to the array in `projects.ts`. The home page, its page, the sitemap and Ask all read from it.
 
 ## Deploy
 

@@ -1,34 +1,12 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { person, submissions } from "@/content/records";
-import { thoughts } from "@/content/thoughts";
+import { projects } from "@/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
-  const staticPages = [
-    "",
-    "/list",
-    "/about",
-    "/thoughts",
-    "/resume",
-    "/ask",
-    "/now",
-    "/art",
-    "/errata",
-    "/diff",
-    "/feed.xml",
-    ...person.versions.map((v) => `/v/${v.v}`),
-  ].map((p) => ({
+  const lastModified = new Date(site.now.lastUpdated);
+  return ["", "/about", "/resume", "/ask", "/art", ...projects.map((p) => `/projects/${p.slug}`)].map((p) => ({
     url: `${base}${p}`,
-    lastModified: new Date(site.now.lastUpdated),
+    lastModified,
   }));
-  const recordPages = submissions.map((r) => ({
-    url: `${base}${r.href}`,
-    lastModified: new Date(site.now.lastUpdated),
-  }));
-  const thoughtPages = thoughts.map((n) => ({
-    url: `${base}/thoughts/${n.slug}`,
-    lastModified: new Date(n.date),
-  }));
-  return [...staticPages, ...recordPages, ...thoughtPages];
 }

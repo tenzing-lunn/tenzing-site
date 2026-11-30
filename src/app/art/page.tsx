@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { drawings, photos } from "@/content/art";
-import { Gallery } from "@/components/gallery";
 import { site } from "@/content/site";
-import { Chapter } from "@/components/chapter";
+import { Crumb } from "@/components/text";
 
 export const metadata: Metadata = {
   title: "Art",
@@ -10,11 +10,20 @@ export const metadata: Metadata = {
 };
 
 export default function ArtPage() {
-  const pieces = [...drawings, ...photos];
   return (
-    <Chapter label="Art" title="Drawings and photos">
-      {pieces.length === 0 ? <p className="text-fg-3">Nothing here yet.</p> : null}
-      <Gallery pieces={pieces} />
-    </Chapter>
+    <>
+      <Crumb>art</Crumb>
+      {[...drawings, ...photos].map((d) => (
+        <figure key={d.src}>
+          <a href={d.src} target="_blank" rel="noreferrer">
+            <Image src={d.src} alt={d.alt} width={d.width} height={d.height} sizes="(max-width: 72ch) 100vw, 72ch" />
+          </a>
+          <figcaption>
+            <span>{d.title}</span>
+            <span>{[d.medium, d.year].filter(Boolean).join(" · ")}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </>
   );
 }

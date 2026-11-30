@@ -1,6 +1,6 @@
 import { permanentRedirect } from "next/navigation";
 
-/** The old work index. Projects are submissions now, listed at /list (R2). */
+/** The work list lives on the home page. */
 export default function ProjectsPage() {
-  permanentRedirect("/list");
+  permanentRedirect("/");
 }

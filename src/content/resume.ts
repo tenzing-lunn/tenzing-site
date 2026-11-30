@@ -186,3 +186,12 @@ export const skills: { label: string; value: string }[] = [
       "Oil painting, pen-and-ink drawing, street photography, writing poetry, soccer, The Strokes, indie rock, Gal Costa",
   },
 ];
+
+/** The id the résumé page gives an entry: "Art with Kindergarten Kids" → "art-with-kindergarten-kids". */
+export const resumeAnchor = (title: string) =>
+  title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");

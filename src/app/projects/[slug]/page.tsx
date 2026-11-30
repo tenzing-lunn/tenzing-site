@@ -1,18 +1,116 @@
-import { notFound, permanentRedirect } from "next/navigation";
-import { getRecordBySlug, records } from "@/content/records";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getProject, projects } from "@/content/projects";
+import { paper } from "@/content/paper";
+import { Markdown } from "@/lib/markdown";
+import { Crumb, Rule } from "@/components/text";
 
 type Params = { slug: string };
 
-/** Old project URLs, kept alive: /projects/<slug> → /abs/<id> with a 308 (R2). */
 export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
-  return records.filter((r) => r.slug).map((r) => ({ slug: r.slug! }));
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
-export default async function ProjectRedirect({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
-  const r = getRecordBySlug(slug);
-  if (!r) notFound();
-  permanentRedirect(r.href);
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const p = getProject((await params).slug);
+  return p ? { title: p.name, description: p.description } : {};
+}
+
+const SECTIONS = [
+  ["overview", "overview"],
+  ["why", "why"],
+  ["how", "how it works"],
+  ["learned", "what I learned"],
+] as const;
+
+export default async function ProjectPage({ params }: { params: Promise<Params> }) {
+  const p = getProject((await params).slug);
+  if (!p) notFound();
+
+  return (
+    <article>
+      <Crumb>work</Crumb>
+      <h1 className="title">{p.name}</h1>
+      <p>{p.description}</p>
+
+      <dl className="rows" style={{ marginTop: "1.5em" }}>
+        <dt>year</dt>
+        <dd>{p.year}</dd>
+        <dt>status</dt>
+        <dd>{p.tag}</dd>
+        {p.proof ? (
+          <>
+            <dt>result</dt>
+            <dd>{p.proof}</dd>
+          </>
+        ) : null}
+        {p.tech?.length ? (
+          <>
+            <dt>stack</dt>
+            <dd>{p.tech.join(", ")}</dd>
+          </>
+        ) : null}
+        {p.links?.length ? (
+          <>
+            <dt>links</dt>
+            <dd className="links">
+              {p.links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener">
+                  {l.label.toLowerCase()}
+                </a>
+              ))}
+            </dd>
+          </>
+        ) : null}
+      </dl>
+
+      {p.slug === "correct-the-note" ? <Paper /> : null}
+
+      {SECTIONS.map(([key, label]) =>
+        p[key] ? (
+          <section key={key}>
+            <Rule>{label}</Rule>
+            <div className="prose">
+              <Markdown source={p[key]} />
+            </div>
+          </section>
+        ) : null,
+      )}
+    </article>
+  );
+}
+
+/** The submitted paper: title, venue and the headline numbers, limits included. */
+function Paper() {
+  const t = paper.table1;
+  return (
+    <section>
+      <Rule>paper</Rule>
+      <p>
+        <b>{paper.title}</b>
+      </p>
+      <p className="dim">
+        {paper.authorsLine} · {paper.affiliation} · {paper.venue}, under review
+      </p>
+      <p style={{ marginTop: "1.5em" }}>{t.caption}</p>
+      <dl className="rows indent">
+        {t.rows.map((r) => (
+          <div key={r.label} style={{ display: "contents" }}>
+            <dt>{r.label}</dt>
+            <dd>{r.best ? <b>{r.value}</b> : r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p style={{ marginTop: "1.5em" }}>Limits, from the abstract:</p>
+      <div className="prose indent">
+        <ul>
+          {paper.limitations.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }

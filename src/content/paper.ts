@@ -51,8 +51,3 @@ export const paper = {
   ],
 };
 
-/** The abstract split where the listing's ▽ More folds it. */
-const FOLD = "It nevertheless remained 15.0 points above that reference.";
-const cut = paper.abstract.indexOf(FOLD) + FOLD.length;
-export const abstractLead = paper.abstract.slice(0, cut);
-export const abstractRest = paper.abstract.slice(cut).trim();

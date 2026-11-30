@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal: five directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --sans: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; --serif: Newsreader, Georgia, serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+body { background: #ececec; font-family: var(--sans); color: #111; -webkit-font-smoothing: antialiased; padding: 56px 32px 96px; }
+a { color: inherit; text-decoration: none; }
+
+.intro { max-width: 1100px; margin: 0 auto 40px; }
+.intro h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+.intro p { margin-top: 8px; color: #555; font-size: 15px; max-width: 620px; line-height: 1.55; }
+.option { max-width: 1100px; margin: 0 auto 64px; }
+.head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.head .n { font: 500 12px/1 var(--mono); background: #111; color: #fff; padding: 6px 8px; border-radius: 5px; }
+.head h2 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.head span { color: #666; font-size: 14px; }
+.note { margin-top: 12px; font-size: 13.5px; line-height: 1.55; color: #555; max-width: 760px; }
+.note b { color: #111; font-weight: 600; }
+
+.browser { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px -24px rgba(0,0,0,.25); }
+.bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #f5f5f5; border-bottom: 1px solid #e4e4e4; }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: #d8d8d8; }
+.screen { background: #fff; color: #111; }
+
+/* 1 · ONE LIST ------------------------------------------------ */
+.s1 { padding: 96px 0 96px; font-size: 15px; line-height: 1.55; }
+.s1 .col { max-width: 600px; margin: 0 auto; }
+.s1 .name { font-weight: 600; }
+.s1 .sub { color: #777; }
+.s1 h3 { font-size: 15px; font-weight: 400; color: #999; margin: 48px 0 10px; }
+.s1 .row { display: grid; grid-template-columns: 56px 1fr; padding: 9px 0; border-top: 1px solid #eee; }
+.s1 .row:last-child { border-bottom: 1px solid #eee; }
+.s1 .row .y { color: #999; font-variant-numeric: tabular-nums; }
+.s1 .row .t { font-weight: 500; }
+.s1 .row .e { color: #777; }
+.s1 .foot { margin-top: 48px; color: #777; display: flex; gap: 20px; }
+.s1 .foot a { color: #111; border-bottom: 1px solid #ccc; }
+
+/* 2 · FIGURES ------------------------------------------------- */
+.s2 { padding: 72px 72px 80px; }
+.s2 .top { display: flex; justify-content: space-between; font-size: 14px; }
+.s2 .top b { font-weight: 600; }
+.s2 .top span { color: #888; }
+.s2 .figs { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 80px; border-top: 1px solid #111; }
+.s2 .fig { padding: 28px 32px 36px 0; border-bottom: 1px solid #e5e5e5; }
+.s2 .fig:nth-child(odd) { border-right: 1px solid #e5e5e5; }
+.s2 .fig:nth-child(even) { padding-left: 32px; }
+.s2 .num { font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.s2 .num small { font-size: 22px; letter-spacing: -.02em; color: #999; font-weight: 400; }
+.s2 .cap { margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: #555; max-width: 380px; }
+.s2 .cap b { color: #111; font-weight: 600; }
+
+/* 3 · ONE PARAGRAPH ------------------------------------------- */
+.s3 { padding: 120px 0 120px; }
+.s3 p { max-width: 720px; margin: 0 auto; font-family: var(--serif); font-size: 30px; line-height: 1.42; letter-spacing: -.01em; color: #1a1a1a; }
+.s3 p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: #bbb; }
+.s3 p .q { color: #8a8a8a; }
+.s3 .foot { max-width: 720px; margin: 56px auto 0; font-size: 14px; color: #888; display: flex; gap: 22px; }
+
+/* 4 · GRID ---------------------------------------------------- */
+.s4 { padding: 72px 80px 80px; font-size: 14.5px; line-height: 1.55; }
+.s4 .r { display: grid; grid-template-columns: 180px 1fr 140px; gap: 24px; padding: 18px 0; border-top: 1px solid #e8e8e8; }
+.s4 .r:first-child { border-top: 0; padding-top: 0; }
+.s4 .k { color: #999; }
+.s4 .v b { font-weight: 600; }
+.s4 .v .d { color: #6b6b6b; }
+.s4 .w { color: #999; text-align: right; font-variant-numeric: tabular-nums; }
+.s4 .big { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+.s4 .item + .item { margin-top: 12px; }
+
+/* 5 · PLAIN TEXT ---------------------------------------------- */
+.s5 { padding: 72px 0 88px; font-family: var(--mono); font-size: 13.5px; line-height: 1.75; color: #222; }
+.s5 pre { max-width: 680px; margin: 0 auto; font: inherit; white-space: pre; }
+.s5 .g { color: #999; }
+.s5 b { font-weight: 500; color: #000; }
+.s5 a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #bbb; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Minimal: five directions</h1>
+  <p>No effects, no cards. Each one is a different way to put the strongest facts on one screen: the paper result, what's live, who uses it, and how to reach you.</p>
+</div>
+
+<!-- 1 -->
+<section class="option">
+  <div class="head"><span class="n">1</span><h2>One list</h2><span>A name, a line, a list. Everything the same size.</span></div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="screen s1"><div class="col">
+      <div class="name">Tenzing Lunn</div>
+      <div class="sub">Math and computer science at Fordham, 3-2 with Columbia. New York.</div>
+
+      <h3>Work</h3>
+      <div class="row"><span class="y">2026</span><div><div class="t">Correct the Note, Not the Weights</div><div class="e">Cut harmful answers from a misaligned medical model, 63.4% → 15.1%. NeurIPS 2026 workshop submission.</div></div></div>
+      <div class="row"><span class="y">2026</span><div><div class="t">Meditate With Me</div><div class="e">Group meditation where everyone ends on the same bell. Client work, live since September.</div></div></div>
+      <div class="row"><span class="y">2026</span><div><div class="t">Nuverum CRM</div><div class="e">Replaced a venture team's spreadsheet. Live and in daily use.</div></div></div>
+      <div class="row"><span class="y">2026</span><div><div class="t">Compute Futures</div><div class="e">Fordham Quant Club research on CME's GPU rental futures. I own the data and the math.</div></div></div>
+
+      <div class="foot"><a href="#">Résumé</a><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a></div>
+    </div></div>
+  </div>
+  <p class="note"><b>Why:</b> the fastest read. Hierarchy comes only from weight and grey, so the evidence line under each project does the talking.</p>
+</section>
+
+<!-- 2 -->
+<section class="option">
+  <div class="head"><span class="n">2</span><h2>Figures first</h2><span>Lead with the numbers, explain in one line.</span></div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="screen s2">
+      <div class="top"><b>Tenzing Lunn</b><span>Math &amp; CS, Fordham · Résumé · Email</span></div>
+      <div class="figs">
+        <div class="fig"><div class="num">63.4% <small>→</small> 15.1%</div><p class="cap"><b>Correct the Note, Not the Weights.</b> Harmful answers from a misaligned medical model, repaired through memory, not retraining.</p></div>
+        <div class="fig"><div class="num">0 <small>of 10,800</small></div><p class="cap">Benign clinical answers that became refusals. The fix didn't work by making the model refuse.</p></div>
+        <div class="fig"><div class="num">5 <small>roles</small></div><p class="cap"><b>Nuverum CRM.</b> Admin to intern, each sees only what it should, enforced in Postgres. Replaced a spreadsheet; in daily use.</p></div>
+        <div class="fig"><div class="num">1 <small>bell</small></div><p class="cap"><b>Meditate With Me.</b> Everyone sitting in the same hour finishes on it, at the same second. Live since 1 September.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>Why:</b> strongest for a recruiter skimming for proof. <b>Catch:</b> every number has to be real and current, so it needs upkeep, and not every project has a good number (Compute Futures doesn't yet).</p>
+</section>
+
+<!-- 3 -->
+<section class="option">
+  <div class="head"><span class="n">3</span><h2>One paragraph</h2><span>The whole site is a sentence or two, with links in it.</span></div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="screen s3">
+      <p>I'm Tenzing Lunn. I study math and computer science at Fordham. I <a href="#">repaired a misaligned medical model</a> through its memory instead of its weights, cutting harmful answers from 63.4% to 15.1%. I built the <a href="#">CRM a venture team runs on</a>, a <a href="#">meditation app</a> where everyone ends on the same bell, and I do the data and math for <a href="#">research on GPU futures</a>. <span class="q">I also paint.</span></p>
+      <div class="foot"><a href="#">Résumé</a><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a></div>
+    </div>
+  </div>
+  <p class="note"><b>Why:</b> the most personal and the most memorable; it reads like you talking. <b>Catch:</b> harder to scan, and it only works while the sentence stays short.</p>
+</section>
+
+<!-- 4 -->
+<section class="option">
+  <div class="head"><span class="n">4</span><h2>Grid</h2><span>Labels on the left, facts on the right. A one-screen résumé.</span></div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="screen s4">
+      <div class="r"><span class="k"></span><div class="v"><div class="big">Tenzing Lunn</div></div><span></span></div>
+      <div class="r"><span class="k">Studying</span><div class="v">B.S. Math &amp; CS, Fordham (3-2 with Columbia)</div><span class="w">2025 – 2029</span></div>
+      <div class="r"><span class="k">Research</span><div class="v"><b>Correct the Note, Not the Weights.</b> <span class="d">Harmful answers 63.4% → 15.1% by editing memory, not weights. NeurIPS 2026 workshop submission.</span></div><span class="w">May – Sep 2026</span></div>
+      <div class="r"><span class="k">Building</span><div class="v">
+        <div class="item"><b>Nuverum CRM.</b> <span class="d">Replaced a spreadsheet for a team of ~15. In daily use.</span></div>
+        <div class="item"><b>Meditate With Me.</b> <span class="d">Synchronized group sessions. Live since 1 September.</span></div>
+      </div><span class="w">2026 –</span></div>
+      <div class="r"><span class="k">Quant</span><div class="v"><b>Compute Futures,</b> <span class="d">Fordham Quant Club. Data engineering and the math.</span></div><span class="w">Sep 2026 –</span></div>
+      <div class="r"><span class="k">Contact</span><div class="v">Email · GitHub · LinkedIn · Résumé (PDF)</div><span></span></div>
+    </div>
+  </div>
+  <p class="note"><b>Why:</b> the most organised; it answers "what kind of thing is this?" before "what is it". Closest to a résumé, so recruiters feel at home.</p>
+</section>
+
+<!-- 5 -->
+<section class="option">
+  <div class="head"><span class="n">5</span><h2>Plain text</h2><span>Monospace, like a README. Nothing styled but spacing.</span></div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="screen s5"><pre><b>TENZING LUNN</b>
+Math &amp; CS, Fordham University. New York.
+
+<span class="g">── work ─────────────────────────────────────────────────</span>
+
+<b>Correct the Note, Not the Weights</b>          <span class="g">research</span>
+  harmful answers 63.4% → 15.1%, no retraining
+  NeurIPS 2026 workshop submission
+
+<b>Meditate With Me</b>                           <span class="g">live</span>
+  everyone ends on the same bell, same second
+
+<b>Nuverum CRM</b>                                <span class="g">live</span>
+  replaced a spreadsheet, in daily use
+
+<b>Compute Futures</b>                            <span class="g">ongoing</span>
+  GPU rental futures, Fordham Quant Club
+
+<span class="g">── contact ──────────────────────────────────────────────</span>
+
+<a href="#">email</a>   <a href="#">github</a>   <a href="#">linkedin</a>   <a href="#">résumé.pdf</a></pre></div>
+  </div>
+  <p class="note"><b>Why:</b> signals "engineer" instantly and costs nothing to maintain. <b>Catch:</b> it's a known look, and long project pages in monospace get tiring.</p>
+</section>
+
+</body>
+</html>
