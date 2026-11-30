@@ -1,9 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "600"] });
+/**
+ * Atkinson Hyperlegible, drawn by the Braille Institute so no two letters can
+ * be confused. The mono sets names, labels and lists; Next sets long prose.
+ */
+const mono = Atkinson_Hyperlegible_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "600"] });
+const prose = Atkinson_Hyperlegible_Next({
+  variable: "--font-prose",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mono.variable}>
+    <html lang="en" className={`${mono.variable} ${prose.variable}`}>
       <body>
         <main className="page">{children}</main>
       </body>

@@ -1,6 +1,6 @@
 # tenzing-site
 
-A personal website in plain text: the work, the evidence, and how to reach me. One monospace face, black and white, following the visitor's light or dark setting. The design rules are in `DESIGN.md`.
+A personal website in plain text: the work, the evidence, and how to reach me. Set in Atkinson Hyperlegible (Mono for labels and data, Next for prose), black and white, following the visitor's light or dark setting. Long write-ups use a scroll spotlight. The design rules are in `DESIGN.md`.
 
 ## Run
 

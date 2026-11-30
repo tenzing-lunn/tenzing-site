@@ -1,5 +1,6 @@
 /*
- * Plain text. One monospace face, one size, black on white (white on black
+ * Plain text. Atkinson Hyperlegible Mono for names, labels and lists, and
+ * Atkinson Hyperlegible Next for long prose; black on white (white on black
  * in dark mode). Hierarchy comes from weight, grey, indentation and the
  * "── label ──" rules, nothing else.
  */
@@ -7,8 +8,10 @@
 :root {
   --bg: #ffffff;
   --fg: #111111;
-  --dim: #8a8a8a;
-  --line: #d4d4d4;
+  --dim: #6b6b6b;   /* 5.3:1 on white */
+  --line: #d4d4d4;  /* rules */
+  --ul: #9a9a9a;    /* link underlines */
+  --rest: #9e9e9e;  /* prose outside the spotlight */
   color-scheme: light;
 }
 
@@ -16,8 +19,10 @@
   :root {
     --bg: #0e0e0e;
     --fg: #e6e6e6;
-    --dim: #7c7c7c;
+    --dim: #949494;
     --line: #353535;
+    --ul: #5f5f5f;
+    --rest: #626262;
     color-scheme: dark;
   }
 }
@@ -28,8 +33,8 @@ html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; 
 
 body {
   font-family: var(--font-mono), ui-monospace, Menlo, monospace;
-  font-size: 13.5px;
-  line-height: 1.75;
+  font-size: 14.5px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -39,7 +44,7 @@ body {
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--ul);
   text-underline-offset: 3px;
 }
 a:hover { text-decoration-color: var(--fg); }
@@ -48,7 +53,7 @@ b, strong, h1, h2, h3 { font-weight: 600; font-size: inherit; }
 em { font-style: italic; }
 img { display: block; max-width: 100%; height: auto; }
 
-.page { max-width: 72ch; margin: 0 auto; padding: 72px 20px 96px; }
+.page { max-width: 66ch; margin: 0 auto; padding: 72px 20px 96px; }
 .dim { color: var(--dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -75,8 +80,9 @@ img { display: block; max-width: 100%; height: auto; }
 .rows { display: grid; grid-template-columns: max-content 1fr; gap: 0.15em 3ch; }
 .rows dt { color: var(--dim); }
 
-/* Markdown bodies */
-.prose > * + * { margin-top: 1.2em; }
+/* Long prose: Markdown bodies and the About paragraphs */
+.prose { font-family: var(--font-prose), system-ui, sans-serif; font-size: 18px; line-height: 1.6; }
+.prose > * + * { margin-top: 1em; }
 .prose h1, .prose h2, .prose h3 { margin-top: 2em; }
 .prose ul, .prose ol { list-style: none; }
 .prose li { padding-left: 2ch; text-indent: -2ch; }
@@ -85,7 +91,7 @@ img { display: block; max-width: 100%; height: auto; }
 .prose ol li::before { counter-increment: n; content: counter(n) ". "; color: var(--dim); }
 .prose blockquote { padding-left: 2ch; border-left: 1px solid var(--line); color: var(--dim); }
 .prose pre { overflow-x: auto; padding: 1em 2ch; border: 1px solid var(--line); }
-.prose code { font: inherit; }
+.prose code { font-family: var(--font-mono), monospace; font-size: 0.85em; }
 
 /* Ask */
 .ask { display: flex; gap: 1ch; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 0.4em; }
@@ -104,8 +110,21 @@ figure + figure { margin-top: 3em; }
 figure img { border: 1px solid var(--line); }
 figcaption { display: flex; justify-content: space-between; gap: 2ch; margin-top: 0.6em; color: var(--dim); }
 
+/*
+ * Spotlight: on a long write-up, the block at the reading line is in ink and
+ * the rest steps back. src/components/spotlight.tsx moves the line and turns
+ * this on; without JavaScript everything stays in ink.
+ */
+.spotlit .prose > * { color: var(--rest); transition: color 0.45s ease; }
+.spotlit .prose > .lit { color: var(--fg); }
+.spot-tick { display: none; position: fixed; left: calc(50% - 33ch + 6px); width: 7px; border-top: 2px solid var(--fg); pointer-events: none; }
+.spotlit .spot-tick { display: block; }
+@media (max-width: 700px) { .spot-tick { left: 6px; } }
+@media (prefers-reduced-motion: reduce) { .spotlit .prose > * { transition: none; } }
+
 @media (max-width: 560px) {
-  body { font-size: 12.5px; }
+  body { font-size: 13.5px; }
+  .prose { font-size: 17px; }
   .page { padding-top: 48px; }
 }
 
@@ -113,7 +132,8 @@ figcaption { display: flex; justify-content: space-between; gap: 2ch; margin-top
   :root { --bg: #fff; --fg: #000; --dim: #555; --line: #bbb; }
   body { font-size: 10pt; line-height: 1.55; }
   .page { max-width: none; padding: 0; }
-  .no-print, .crumb { display: none; }
+  .no-print, .crumb, .spot-tick { display: none; }
+  .spotlit .prose > * { color: var(--fg); }
   .rule { margin: 1.4em 0 0.8em; }
   a { text-decoration: none; }
   .item { break-inside: avoid; }

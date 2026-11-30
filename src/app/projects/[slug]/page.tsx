@@ -4,6 +4,7 @@ import { getProject, projects } from "@/content/projects";
 import { paper } from "@/content/paper";
 import { Markdown } from "@/lib/markdown";
 import { Crumb, Rule } from "@/components/text";
+import { Spotlight } from "@/components/spotlight";
 
 type Params = { slug: string };
 
@@ -68,16 +69,18 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       {p.slug === "correct-the-note" ? <Paper /> : null}
 
-      {SECTIONS.map(([key, label]) =>
-        p[key] ? (
-          <section key={key}>
-            <Rule>{label}</Rule>
-            <div className="prose">
-              <Markdown source={p[key]} />
-            </div>
-          </section>
-        ) : null,
-      )}
+      <Spotlight>
+        {SECTIONS.map(([key, label]) =>
+          p[key] ? (
+            <section key={key}>
+              <Rule>{label}</Rule>
+              <div className="prose">
+                <Markdown source={p[key]} />
+              </div>
+            </section>
+          ) : null,
+        )}
+      </Spotlight>
     </article>
   );
 }
@@ -104,13 +107,11 @@ function Paper() {
         ))}
       </dl>
       <p style={{ marginTop: "1.5em" }}>Limits, from the abstract:</p>
-      <div className="prose indent">
-        <ul>
-          {paper.limitations.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ul>
-      </div>
+      {paper.limitations.map((l) => (
+        <p key={l} className="indent" style={{ paddingLeft: "4ch", textIndent: "-2ch" }}>
+          - {l}
+        </p>
+      ))}
     </section>
   );
 }
