@@ -75,6 +75,7 @@ img { display: block; max-width: 100%; height: auto; }
 .indent { padding-left: 2ch; }
 
 .links { display: flex; flex-wrap: wrap; gap: 0 3ch; }
+.logo { width: 1em; height: 1em; margin-right: 0.6ch; vertical-align: -0.14em; fill: currentColor; }
 
 /* label : value rows */
 .rows { display: grid; grid-template-columns: max-content 1fr; gap: 0.15em 3ch; }
