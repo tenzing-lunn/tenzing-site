@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { paper } from "@/content/paper";
@@ -32,7 +33,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <article>
-      <Crumb>work</Crumb>
+      <Crumb><Link href="/work">work</Link></Crumb>
       <h1 className="title">{p.name}</h1>
       <p>{p.description}</p>
 

@@ -7,7 +7,7 @@ export function Rule({ children }: { children: ReactNode }) {
   return <h2 className="rule">{children}</h2>;
 }
 
-/** `tenzing lunn / about`, at the top of every page but the home page. */
+/** `tenzing lunn / work`, at the top of every page but the home page. */
 export function Crumb({ children }: { children: ReactNode }) {
   return (
     <p className="crumb">

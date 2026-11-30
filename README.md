@@ -15,15 +15,15 @@ Everything personal lives in `src/content/`:
 
 | File | What it holds |
 | --- | --- |
-| `site.ts` | name, description, the "now" snapshot shown on /about, external links, canonical URL |
-| `projects.ts` | the work list on the home page (`tag`, `lines`) and each project page |
+| `site.ts` | name, description, the "now" snapshot shown on the home page, external links, canonical URL |
+| `projects.ts` | the work list at /work (`tag`, `lines`) and each project page |
 | `resume.ts` | the résumé at /resume |
 | `paper.ts` | the paper block on the Correct the Note page |
-| `about.ts` | what I'm reading and favourite films; the About paragraphs are in `src/app/about/page.tsx` |
+| `about.ts` | what I'm reading and favourite films; the paragraphs themselves are in `src/app/page.tsx` |
 | `art.ts` | drawings and photos on /art (image files go in `/public`) |
 | `persona.ts`, `answers.ts` | the Ask page's voice and its offline answers |
 
-Add a project by appending an object to the array in `projects.ts`. The home page, its page, the sitemap and Ask all read from it.
+Add a project by appending an object to the array in `projects.ts`. The work list, its page, the sitemap and Ask all read from it.
 
 ## Deploy
 

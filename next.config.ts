@@ -22,7 +22,8 @@ const nextConfig: NextConfig = {
       ...RECORDS.map(([id, destination]) => ({ source: `/abs/${id}`, destination, permanent: true })),
       ...RECORDS.map(([id, destination]) => ({ source: `/abs/${id}v:n(\\d+)`, destination, permanent: true })),
       { source: "/abs/:id*", destination: "/", permanent: true },
-      { source: "/now", destination: "/about", permanent: true },
+      { source: "/now", destination: "/", permanent: true },
+      { source: "/about", destination: "/", permanent: true },
       ...["/list", "/diff", "/errata", "/feed.xml", "/v/:n*", "/thoughts/:slug*", "/notes/:slug*"].map((source) => ({
         source,
         destination: "/",

@@ -16,16 +16,16 @@ The site reads like a well-kept text file. It shows strong information simply: w
 
 | Path | What it shows |
 | --- | --- |
-| `/` | name, one line, `work` (every project with tag and lines), `more`, `contact` |
+| `/` | who I am: name, three paragraphs, links to work/résumé/ask/art, `now`, `films`, `contact` |
+| `/work` | every project with its tag and lines |
 | `/projects/<slug>` | name, description, year/status/result/stack/links, then overview, why, how it works, what I learned; the paper block on Correct the Note |
-| `/about` | three paragraphs, `now`, `films`, `contact` |
 | `/resume` | the full résumé, all bullets open, with save as pdf (print styles drop the crumb) |
 | `/ask` | a `>` prompt; answers are plain text with site paths made into links |
 | `/art` | drawings and photos with captions |
 
 Every page but the home page starts with the crumb `tenzing lunn / <page>`.
 
-Old lunnXiv URLs (`/abs/<id>`, `/list`, `/v/<n>`, `/diff`, `/errata`, `/now`, `/thoughts`) redirect in `next.config.ts`.
+Old lunnXiv URLs (`/abs/<id>`, `/list`, `/v/<n>`, `/diff`, `/errata`, `/now`, `/thoughts`) and `/about` redirect in `next.config.ts`.
 
 ## Constraints that carry over
 

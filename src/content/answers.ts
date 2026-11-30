@@ -92,7 +92,7 @@ export const answers: Answer[] = [
   /* ---------- work ---------- */
   {
     match: ["working on", "what is he building", "what is he making", "current project", "right now", "these days", "at the moment", "is he up to", "what's new", "whats new"],
-    reply: `${site.now.workingOn} More on the About page, /about.`,
+    reply: `${site.now.workingOn} More on the home page.`,
   },
   {
     match: ["meditation", "meditate", "meditate with me", "meditatewithme"],
@@ -100,7 +100,7 @@ export const answers: Answer[] = [
   },
   {
     match: ["project", "what has he built", "what did he build", "his work", "portfolio"],
-    reply: "Five are written up, all listed on the home page: the misalignment research (/projects/correct-the-note), Meditate With Me (/projects/meditate-with-me), Nuverum CRM (/projects/nuverum-crm), Compute Futures (/projects/compute-futures) and The Network (/projects/the-network). Each says why he built it and what he took from it. Smaller projects are on the résumé at /resume.",
+    reply: "Five are written up, all listed at /work: the misalignment research (/projects/correct-the-note), Meditate With Me (/projects/meditate-with-me), Nuverum CRM (/projects/nuverum-crm), Compute Futures (/projects/compute-futures) and The Network (/projects/the-network). Each says why he built it and what he took from it. Smaller projects are on the résumé at /resume.",
   },
   {
     match: ["favourite project", "favorite project", "best project", "proudest", "hardest project", "most difficult"],

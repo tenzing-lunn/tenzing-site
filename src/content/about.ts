@@ -1,4 +1,4 @@
-/** About page content. The paragraphs themselves are in src/app/about/page.tsx. */
+/** About content for the home page. The paragraphs themselves are in src/app/page.tsx. */
 
 /** One-paragraph bio for metadata and the Ask page. */
 export const bio =

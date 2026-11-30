@@ -17,9 +17,9 @@ export type Project = {
   description: string;
   /** A few words of evidence. */
   proof?: string;
-  /** Shown on the right of the name on the home page: "live", "research"… */
+  /** Shown on the right of the name on /work: "live", "research"… */
   tag: string;
-  /** One or two short lines under the name on the home page. */
+  /** One or two short lines under the name on /work. */
   lines: string[];
   status?: "active" | "paused" | "shipped" | "archived";
   tech?: string[];
