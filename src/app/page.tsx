@@ -12,16 +12,20 @@ export default function HomePage() {
       <h1 className="title">Tenzing Lunn</h1>
       <div className="prose">
         <p>
-          I study math and computer science at Fordham, on the 3-2 program with Columbia, and spend the rest of my time
-          building software, learning about AI, and reading whatever I can on biology, philosophy, and politics.
+          I&apos;m a sophomore at Fordham Lincoln Center, studying math and computer science on the 3-2 program with
+          Columbia. What I like most is learning something new and then building with it. This year that meant{" "}
+          <Link href="/projects/correct-the-note">a research paper</Link> on repairing a misaligned medical model without
+          retraining it, <Link href="/projects/meditate-with-me">a meditation site</Link> where everyone sitting together
+          ends on the same bell, and <Link href="/projects/compute-futures">research on GPU futures</Link> with the
+          Fordham Quant Club.
         </p>
         <p>
-          I&apos;m a sophomore at the Lincoln Center campus. Born and raised in Los Angeles, I spent two years at an
-          international boarding school in Armenia before New York.
+          I grew up in Los Angeles and finished high school at UWC Dilijan in Armenia, doing the IB with students from
+          about eighty countries. Now I&apos;m in New York.
         </p>
         <p>
-          I play football, I <Link href="/art">draw and take some photos</Link>, and I love music and the occasional
-          book and movie. And I have a lovely older sister.
+          Outside of that I meditate, play football, <Link href="/art">draw and take photos</Link>, and read Chalmers,
+          Nietzsche and Thich Nhat Hanh. My older sister is the sweetest person I know.
         </p>
       </div>
 

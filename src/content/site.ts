@@ -25,11 +25,12 @@ export const site = {
   /** Current snapshot — the /now page. Keep this honest and short. */
   now: {
     location: "Manhattan, New York",
-    workingOn: "A meditation web app with synchronized group sessions. Nuverum CRM and this site alongside it.",
-    thinkingAbout: "AI, and what makes it interesting.",
+    workingOn:
+      "Codeharness, a coding tutor that sees my code and failing tests and tracks what I was taught against what I solved alone. The phone version of Meditate With Me, and GPU futures research with the Fordham Quant Club.",
+    thinkingAbout: "How you test an AI model, which interests me more than the model itself.",
     reading: "Siddhartha by Hermann Hesse.",
     learning: "Math and computer science, sophomore year at Fordham Lincoln Center.",
-    lastUpdated: "2026-09-17",
+    lastUpdated: "2026-11-30",
   },
 
   /** External links surfaced in the command palette and on the About page. */
