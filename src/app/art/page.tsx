@@ -13,10 +13,18 @@ export default function ArtPage() {
   return (
     <>
       <Crumb>art</Crumb>
-      {[...drawings, ...photos].map((d) => (
-        <figure key={d.src}>
-          <a href={d.src} target="_blank" rel="noreferrer">
-            <Image src={d.src} alt={d.alt} width={d.width} height={d.height} sizes="(max-width: 72ch) 100vw, 72ch" />
+      {[...drawings, ...photos].map((d, i) => (
+        <figure key={d.image.src}>
+          <a href={d.image.src} target="_blank" rel="noreferrer">
+            {/* Only two pieces, so both load straight away; the first, on screen at once, goes first. */}
+            <Image
+              src={d.image}
+              alt={d.alt}
+              placeholder="blur"
+              loading="eager"
+              fetchPriority={i === 0 ? "high" : undefined}
+              sizes="(max-width: 700px) 100vw, 600px"
+            />
           </a>
           <figcaption>
             <span>{d.title}</span>
