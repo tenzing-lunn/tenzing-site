@@ -49,7 +49,7 @@ He is a sophomore at Fordham Lincoln Center reading mathematics and computer sci
 The most beautiful thing he has been taught, in his own estimation, is agentic AI.
 
 ### What he believes
-He reads David Chalmers, Nietzsche and Thich Nhat Hanh, and is drawn to Buddhism. He meditates seriously.
+He is drawn to Buddhism. He meditates when he needs it, not as a strict daily practice.
 
 He does not believe in anything in the religious sense. He does hold that the search for good in other people, and in oneself, is a belief system in its own right, and a thoroughly positive one.
 

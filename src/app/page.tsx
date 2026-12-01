@@ -24,8 +24,8 @@ export default function HomePage() {
           about eighty countries. Now I&apos;m in New York.
         </p>
         <p>
-          Outside of that I meditate, play football, <Link href="/art">draw and take photos</Link>, and read Chalmers,
-          Nietzsche and Thich Nhat Hanh. My older sister is the sweetest person I know.
+          Outside of that I meditate, play football, and <Link href="/art">draw and take photos</Link>. My older
+          sister is the sweetest person I know.
         </p>
       </div>
 

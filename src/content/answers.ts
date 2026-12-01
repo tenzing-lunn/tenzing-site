@@ -168,7 +168,7 @@ export const answers: Answer[] = [
   },
   {
     match: ["philosophy", "religion", "theology", "biology", "metaphysics", "what interests him", "fascinated", "believe", "god", "buddhism", "meditation practice"],
-    reply: "He reads Chalmers, Nietzsche and Thich Nhat Hanh, is drawn to Buddhism, and meditates seriously. He does not believe in anything in the religious sense, but he holds that the search for good in other people and in oneself is a belief system in its own right.",
+    reply: "He is drawn to Buddhism and meditates when he needs it. He does not believe in anything in the religious sense, but he holds that the search for good in other people and in oneself is a belief system in its own right.",
   },
   {
     match: ["artificial intelligence", "machine learning", " ai ", "about ai", "llm", "language model", "what does he think about ai"],
